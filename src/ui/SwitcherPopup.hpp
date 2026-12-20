@@ -21,7 +21,7 @@ public:
     geode::Ref<CCMenuItemToggler> createMiscToggler(const char* spriteOn, const char* spriteOff, int action);
 
 protected:
-    bool setup() override;
+    bool init() override;
     void onClose(cocos2d::CCObject*) override;
 
     std::vector<geode::Ref<CCMenuItemSpriteExtra>> m_gamemodeBtns = {};
