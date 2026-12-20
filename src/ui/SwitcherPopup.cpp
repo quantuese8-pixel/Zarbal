@@ -11,7 +11,7 @@ SwitcherPopup* SwitcherPopup::create() {
     if(!HookPlayLayer::get()) return nullptr;
 
     auto ret = new SwitcherPopup();
-    if(ret->init(400.f, 240.f, "geode.loader/GE_square02.png")) {
+    if(ret->init()) {
         ret->autorelease();
         return ret;
     }
@@ -19,7 +19,9 @@ SwitcherPopup* SwitcherPopup::create() {
     return nullptr;
 }
 
-bool SwitcherPopup::setup() {
+bool SwitcherPopup::init() {
+    if(!geode::Popup::init(400.f, 240.f, "geode.loader/GE_square02.png")) return false;
+
     auto playLayer = HookPlayLayer::get();
     if(!playLayer || !playLayer->m_player1) return false;
 
