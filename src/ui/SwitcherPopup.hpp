@@ -6,7 +6,7 @@
 
 namespace switcher {
 
-class SwitcherPopup : public geode::Popup<> {
+class SwitcherPopup : public geode::Popup {
 public:
     static SwitcherPopup* create();
     
