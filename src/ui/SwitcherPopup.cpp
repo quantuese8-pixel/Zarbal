@@ -11,7 +11,7 @@ SwitcherPopup* SwitcherPopup::create() {
     if(!HookPlayLayer::get()) return nullptr;
 
     auto ret = new SwitcherPopup();
-    if(ret->initAnchored(400.f, 240.f, "geode.loader/GE_square02.png")) {
+    if(ret->init(400.f, 240.f, "geode.loader/GE_square02.png")) {
         ret->autorelease();
         return ret;
     }
@@ -100,7 +100,7 @@ void SwitcherPopup::onClose(CCObject* sender) {
     if(auto playLayer = HookPlayLayer::get()) {
         playLayer->performActionsOnPlayer(std::span{m_actions});
     }
-    geode::Popup<>::onClose(sender);
+    geode::Popup::onClose(sender);
 }
 
 geode::Ref<CCMenuItemSpriteExtra> SwitcherPopup::createGamemode(const char* spriteOn, const char* spriteOff, int action) {
