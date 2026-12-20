@@ -24,10 +24,7 @@ jobs:
     - name: Build the mod
       uses: geode-sdk/build-geode-mod@main
       with:
-        # IMPORTANT: GD 2.2081 = Geode 5.x. Newer SDK/bindings target GD 2.2091.
         sdk: 5.11.2
-        bindings: geode-sdk/bindings
-        bindings-ref: v5.11.2
         combine: true
         target: ${{ matrix.config.target }}
 
